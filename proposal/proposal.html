@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lingo Night: Project Proposal</title>
+<style>
+@page { size: A4; margin: 12mm 15mm; }
+body { font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; font-size: 9.3pt; line-height: 1.32; color: #1b1f2a; }
+header { border-bottom: 2px solid #e8a33d; padding-bottom: 6px; margin-bottom: 8px; }
+h1 { font-size: 19pt; margin: 0; color: #12172a; }
+.sub { color: #4a5268; font-size: 9.6pt; margin-top: 2px; }
+.meta { font-size: 8.6pt; color: #4a5268; margin-top: 5px; }
+h2 { font-size: 9.8pt; margin: 6px 0 1px; color: #b5701a; }
+p { margin: 0; }
+footer { margin-top: 7px; border-top: 1px solid #d6d9e0; padding-top: 5px; font-size: 8.2pt; color: #4a5268; }
+</style></head><body>
+<header><h1>Lingo Night</h1>
+<div class="sub">Learn a language from your own film library: a Uliya Skill for UGREEN AI NAS</div>
+<div class="meta">UGREEN Hackathon 2026 on AI NAS · Round 1 Project Proposal · Track: Open Innovation · Skill name: lingo-night · Entrant: Abdeldjalil Chougui (individual)</div></header>
+<h2>1. What it does</h2>
+<p>Lingo Night turns the films, music, photos and recordings already on a UGREEN AI NAS into a personal language course.</p>
+<h2>2. Target user and problem</h2>
+<p>Language learners, expats and bilingual families. Learning apps sell generic lessons; the films people actually want to watch sit unused because they don&#x27;t know which ones match their level, subtitles are missing, and new words are forgotten.</p>
+<h2>3. Solution</h2>
+<p>One Skill covering the full learning loop with the user&#x27;s own media: find films at their level, prepare each film for study, practise, test, and track progress, all privately on the NAS.</p>
+<h2>4. Main user flow</h2>
+<p>&quot;What can I watch to practise French?&quot; → a shelf of owned films with French subtitles, grouped by level. &quot;Prepare Amélie&quot; → subtitles downloaded, a bilingual copy, and a 25-word vocabulary sheet with each word&#x27;s film line and timestamp; the film starts. Next day: &quot;Quiz me&quot; → ten questions citing those lines. Weekly: progress summary and next week&#x27;s films.</p>
+<h2>5. Difference from existing tools</h2>
+<p>Language apps own the content; subtitle tools stop at downloading a file. Lingo Night connects library, subtitles, translation, vocabulary, quizzes and journal, and every quiz answer cites a real line from a film the user owns. Snap-to-learn, song mode and speaking checks reuse the same personal vocabulary.</p>
+<h2>6. NAS features used, and where</h2>
+<p>Video search and shortlist (shelf), subtitle search and download (film prep), document reading, bilingual translation and cited Q&amp;A (vocabulary, quiz, summary), file folders and tags (levels, notes), knowledge save-text and audio transcription (journal, speaking check), photo OCR (snap-to-learn), music search and playback (songs).</p>
+<h2>7. Technical approach</h2>
+<p>An orchestration Skill that delegates to media-agent, document-agent, file-agent, knowledge-agent and photo-agent, passing only real upstream values (exact paths, file IDs). Level is estimated from speech rate, line length and hard-word share in the real subtitles. Every write needs platform approval; nothing is deleted or overwritten. Only subtitle lookup leaves the NAS.</p>
+<h2>8. Built so far, and not yet</h2>
+<p>Built: the complete Skill package (seven modes, delegation workflow, completion and failure handling, level and vocabulary rules, safety notes), passing the official checker with zero errors and warnings. Not built or tested: behaviour on a real NAS, subtitle formats the document expert accepts, and transcription quality for non-listed languages.</p>
+<h2>9. Finalist test plan</h2>
+<p>Core 1: &quot;Prepare [film] for Spanish practice&quot; yields a downloaded subtitle, bilingual copy and saved vocabulary sheet whose lines match the file. Core 2: &quot;Quiz me on this week&#x27;s films&quot; asks ten questions, each citing an existing line. Edge: a film with no subtitle candidates is reported plainly, with no download, tag or invented vocabulary.</p>
+<h2>10. Limits, risks, dependencies</h2>
+<p>Depends on the online subtitle service and its coverage. Level bands are estimates. Transcription names only four languages explicitly. Music has no language field, so songs are confirmed by the user. Subtitle file support in document reading needs NAS confirmation; a file-reading fallback is included.</p>
+<footer><b>Third-party components:</b> none; the Skill package contains only original Markdown files and uses the public NAS capabilities of the Uliya capability catalog 2.2.0. It was checked with the official UGOS Skill Creation Tool (uliya-skill-kit 0.7.7). <b>AI tools:</b> Claude Code (Anthropic) was used to read the kit and catalog, draft the Skill text and run the static checker. Full disclosures are in references/credits.md of the Skill package.</footer>
+</body></html>

@@ -1,0 +1,42 @@
+{
+  "checkFormatVersion": "2.0.0",
+  "status": "static-pass",
+  "target": {
+    "skillName": "lingo-night"
+  },
+  "catalog": {
+    "checkedVersion": "2.2.0"
+  },
+  "files": [
+    {
+      "path": "references/capability-map.md",
+      "sha256": "5198b4a62afed798d6d0410c3c8ab4dca6c52a2bcf2c5dc87cb5f1e1ce4237fb"
+    },
+    {
+      "path": "references/credits.md",
+      "sha256": "1f1e9dcdef5f44f847d9b44eda93c56593a57f8755bbd842bec7ff75c9a85abe"
+    },
+    {
+      "path": "references/level-and-vocabulary.md",
+      "sha256": "7645d98012eeb20c92cf9963cb9a25864ab1d6271a39563ea4a36f422f1a2492"
+    },
+    {
+      "path": "references/modes.md",
+      "sha256": "4d0718d65300037a52b6fd9f3d015a60aba540cbba4d5af598fb177c07fafee5"
+    },
+    {
+      "path": "references/safety-and-privacy.md",
+      "sha256": "8721bbe36b9d95a2ce438e78725f8a28bd607c877a6c73a2291539515cc1ad6e"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "6cbad56f05f86aeeaf695fe12c3b48ea6b34a342aaea0eaea9a79b0e7632b9da"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "diagnostics": []
+}
