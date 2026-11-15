@@ -1,0 +1,9 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1500px;height:1000px;background:#0d1120;color:#eef1f8;font-family:"DejaVu Sans","Noto Sans",Arial,sans-serif;overflow:hidden;
+background-image:radial-gradient(900px 600px at 85% 10%,rgba(232,163,61,.18),transparent 70%),radial-gradient(800px 600px at 0% 100%,rgba(110,140,255,.12),transparent 70%)}
+.wrap{padding:80px 90px;height:100%;display:flex;flex-direction:column}
+.kick{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#e8a33d;font-weight:700}
+h1{font-size:120px;line-height:1;margin:22px 0 18px;font-family:"DejaVu Serif",Georgia,serif}
+h2{font-size:58px;line-height:1.1;margin:14px 0 30px;font-family:"DejaVu Serif",Georgia,serif}
+.lede{font-size:38px;line-height:1.35;color:#c3cadc;max-width:1150px}
+.foot{margin-top:auto;font-size:24px;color:#8f99b3;display:flex;justify-content:space-between}
