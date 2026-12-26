@@ -11,4 +11,6 @@ A Uliya Skill for UGREEN AI NAS that turns the films, music, photos and recordin
 | [`submission/checker-result.json`](submission/checker-result.json) | Output of the official static checker (static-pass, 0 errors, 0 warnings) |
 | [`submission/devpost.md`](submission/devpost.md) | Text for the Devpost form |
 
-Rebuild the ZIP from `skill/` so that it contains a single top-level `lingo-night/` folder, and re-run the official checker (`uliya-skill-kit/scripts/check-skill.mjs skill/lingo-night`) after any change.
+`submission/` is the Round 1 package and stays as it was submitted. `skill/` is newer, see the [changelog](CHANGELOG.md); its ZIP is attached to each [release](https://github.com/AbdeldjalilChougui/LingoNight/releases).
+
+To build a ZIP, pack it from `skill/` so that it contains a single top-level `lingo-night/` folder, and re-run the official checker (`uliya-skill-kit/scripts/check-skill.mjs skill/lingo-night`) after any change. CI runs `node scripts/check.mjs`, a small check of links, sections, delegations and step numbers.
