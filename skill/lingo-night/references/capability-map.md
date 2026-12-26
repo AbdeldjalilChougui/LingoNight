@@ -6,6 +6,7 @@ This map records which public capability each mode relies on, its effect and its
 |---|---|---|---|---|
 | Setup | file-agent | file-workflow get-user-dir | read | none |
 | Setup | file-agent | ug-filesystem mkdir | state-change | gateway |
+| Setup (Quiz me, Weekly plan) | file-agent | ug-filesystem find | read | none |
 | Level shelf | media-agent | ug-video search (library browse), ug-video shortlist | read | none |
 | Level shelf | media-agent | ug-video subtitle-search | read | none |
 | Level shelf, Film prep | file-agent | ug-filemgr tag-add, tag-add-file | state-change | gateway |
@@ -20,7 +21,7 @@ This map records which public capability each mode relies on, its effect and its
 | Snap to learn | photo-agent | ug-photo vision-ocr | read | none |
 | Song mode | media-agent | ug-music search, with playback after confirmation | read, then playback | none |
 | Speak and check | knowledge-agent | ug-knowledge audio-transcription | mixed | workflow |
-| Weekly plan | file-agent | ug-filemgr tag-list, tag-filter | read | none |
+| Level shelf, Weekly plan | file-agent | ug-filemgr tag-list, tag-list-file | read | none |
 
 ## Known limits taken from the catalog
 
@@ -28,4 +29,4 @@ This map records which public capability each mode relies on, its effect and its
 - Audio transcription accepts zh, en, de and ja as named languages; other target languages use the value "other", so accuracy may be lower.
 - The music library has no language field, so Song mode asks the user to confirm each song's language.
 - Saved notes are verified on save, but a verified save does not mean the knowledge index has them yet. Quiz me therefore reads the sheets by exact path, not through knowledge search.
-- Tag filtering needs numeric tag IDs, so the weekly plan asks file-agent to list tags first and filter by the real IDs it returns.
+- Listing the files of a tag needs its numeric ID, so file-agent lists the tags first and uses the real IDs it returns.

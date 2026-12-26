@@ -46,14 +46,19 @@ Detailed action choices, approval effects and fallbacks per mode are in [Capabil
 
 Every step below is one self-contained delegation. Pass only real results from the upstream step (exact paths, file IDs, tag names, text) to the downstream step. If a required upstream value is missing, stop that branch and say what is missing.
 
-## Shared setup (first time in a session that writes files)
+## Shared setup (once per session, before the first mode that uses the notes folder)
+
+Every mode that saves notes needs steps 1 and 2. Quiz me and the weekly plan only read notes: for them, do step 1 and then step 3 instead of step 2.
 
 1. Find the user's home folder:
    `delegate --target file-agent --instruction 'Get the home folder of the current user and return its exact path. Do not create, move or change anything.'`
 2. Create the notes folder inside that home folder, named "Lingo Night" with one subfolder per target language (for example "Lingo Night/French"). Pass the exact home path returned in step 1 in the instruction, ask for approval through the platform, and accept an existing folder as success:
    `delegate --target file-agent --instruction 'Inside the home folder path returned by the previous file-agent step, create the folder Lingo Night and inside it a subfolder named after the target language the user is learning, in English. If the folders already exist, report their exact paths and change nothing. Return the exact path of the language subfolder.'`
+3. Only for a mode that reads notes, find the folder without creating it:
+   `delegate --target file-agent --instruction 'Inside the home folder path returned by the previous file-agent step, look for the folder Lingo Night and inside it the subfolder named after the target language the user is learning, in English. Read only: do not create, move or change anything. Return the exact path of the language subfolder, or say explicitly that it does not exist.'`
+   If it does not exist, tell the user that there are no notes for this language yet, offer Film prep, and stop that mode.
 
-The language subfolder path returned here is the only place Lingo Night saves notes.
+The language subfolder path returned here is the only place Lingo Night saves notes. Reuse it for the rest of the session.
 
 ## Mode 1: Level shelf
 
@@ -62,8 +67,11 @@ The language subfolder path returned here is the only place Lingo Night saves no
    When the user names specific titles instead, ask for a shortlist of those titles (up to 12) and report every title that is missing from the library.
 2. For each returned film, search for subtitles in the target language, using the exact video path from step 1:
    `delegate --target media-agent --instruction 'For each video path in the list returned by the previous media-agent step, search online subtitle candidates in the target language the user is learning. Return, per video path, whether at least one candidate exists, and the best candidate file id and language code. Do not download anything.'`
-3. Present a shelf with three groups: films with target-language subtitles and a known level (from earlier Film prep tags), films with subtitles but no level yet, and films with no subtitles found. A level is only known after Film prep; never estimate it from a title or a poster.
-4. Offer to tag the films that have subtitles. Only after the user agrees, ask file-agent to create the tag named "Lingo" followed by the target language and "subtitles" (for example "Lingo French subtitles") and bind it to the exact video paths that had candidates. The platform asks for approval; wait for it.
+3. Read the levels that Film prep saved earlier:
+   `delegate --target file-agent --instruction 'List the current user tags. For every tag whose name is Lingo, then the target language the user is learning, then Starter, Intermediate or Advanced, return the tag name and the exact paths of the files it is bound to. Read only. If there is no such tag, say so explicitly.'`
+   Match these paths with the video paths from step 1. If this step fails, continue without levels and say so.
+4. Present a shelf with three groups: films with target-language subtitles and a known level (from the tags in step 3), films with subtitles but no level yet, and films with no subtitles found. A level is only known after Film prep; never estimate it from a title or a poster.
+5. Offer to tag the films that have subtitles. Only after the user agrees, ask file-agent to create the tag named "Lingo" followed by the target language and "subtitles" (for example "Lingo French subtitles") and bind it to the exact video paths that had candidates. The platform asks for approval; wait for it.
 
 ## Mode 2: Film prep (core)
 
@@ -74,7 +82,7 @@ The language subfolder path returned here is the only place Lingo Night saves no
    This adds a subtitle file next to the video and needs platform approval. Continue only when the result confirms completion and gives a real subtitle path.
 4. Read the subtitle text through document-agent, using the exact subtitle path from step 3:
    `delegate --target document-agent --instruction 'Read the subtitle file at the exact path returned by the media-agent download step. Return the total number of subtitle lines, the first and last timestamps, and up to 150 evenly spaced subtitle lines with their timestamps, verbatim. If this file type is not supported, say so explicitly.'`
-   If document-agent reports the type as unsupported, ask file-agent to read the first 60000 bytes of the same exact path instead.
+   If document-agent reports the type as unsupported, ask file-agent to read the first 60000 bytes of the same exact path instead. That covers only the start of the film: keep this in mind for the level in step 5, and say it in the vocabulary sheet.
 5. Estimate the level and build the vocabulary sheet from the real lines only, following [Level and vocabulary rules](references/level-and-vocabulary.md). Never add a word, line or timestamp that is not in the returned text.
 6. Make the bilingual subtitle copy, using the exact subtitle path from step 3:
    `delegate --target document-agent --instruction 'Translate the subtitle file at the exact path returned by the media-agent download step into the native language the user gave, with a bilingual style that keeps every original line and timestamp and puts the translation under it. Write a new draft copy and leave the original untouched. Return the exact path of the copy.'`

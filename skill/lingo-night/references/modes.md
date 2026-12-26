@@ -1,6 +1,6 @@
 # Modes in detail
 
-The optional modes reuse the language subfolder from the shared setup in SKILL.md. Each mode stands alone: if it cannot run, report why and leave the other modes available.
+The optional modes reuse the language subfolder from the shared setup in SKILL.md. Mode 7 reads notes for the weekly summary and plan, so it uses the read-only setup step there. Each mode stands alone: if it cannot run, report why and leave the other modes available.
 
 ## Mode 4: Snap to learn
 
@@ -38,5 +38,7 @@ Keep dated entries and plan the next week.
 1. **Entry**: after Film prep, a quiz, flashcards or a speaking check, offer to save one short entry: date, mode, film or source, words added, quiz score. Save it in the language subfolder with a filename hint of "journal" through knowledge-agent. Each entry is a new timestamped file; nothing is edited.
 2. **Weekly summary**:
    `delegate --target document-agent --instruction 'Summarize the journal files whose names contain journal in the exact Lingo Night language folder path returned by the setup step, for the last 7 days. List films watched, number of new words, quiz scores in date order, and the words answered wrong more than once. Cite the file for each fact. If there are no journal files in that period, say so explicitly.'`
-3. **Plan**: propose 2 or 3 films for next week. Prefer films tagged with the user's level and not yet in the journal. Confirm they are still in the library with a media-agent shortlist of those exact titles, and report any that are missing. Add the words answered wrong more than once as the review list.
-4. Offer to save the plan as a journal entry.
+3. **Tagged films**: find the films that Film prep placed at the user's level:
+   `delegate --target file-agent --instruction 'List the current user tags and find the one named Lingo, then the target language the user is learning, then the level the user gave. Return the exact paths of the files bound to it. Read only. If the tag does not exist or has no files, say so explicitly.'`
+4. **Plan**: propose 2 or 3 films for next week. Prefer the films returned by step 3 that are not yet in the journal; if there are none, say so and offer Film prep for a film from the Level shelf. Confirm they are still in the library with a media-agent shortlist of those exact titles, and report any that are missing. Add the words answered wrong more than once as the review list.
+5. Offer to save the plan as a journal entry.
